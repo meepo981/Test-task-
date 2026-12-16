@@ -21,8 +21,6 @@ async function loadResponse() {
 
             const nextLink = data['@odata.nextLink'];
             curr_url = nextLink ? base_url + nextLink : null;
-
-            console.log(products.length);
         }
 
         catch (err) {
@@ -61,7 +59,7 @@ class Product {
 }
 
 
-function Table(products) {
+function renderTable(products) {
     const tbody = document.getElementById("products-body");
     tbody.innerHTML = "";
 
@@ -102,21 +100,60 @@ function renderSummary(products) {
     document.getElementById("stock-value").textContent = totalValue.toFixed(2);
 }
 
+let allProducts = [];
+
+const categorySelect = document.getElementById("category-filter");
+const searchInput = document.getElementById("search");
+const sortSelect = document.getElementById("sort");
+
+function fillCategories(products) {
+    const names = [...new Set(products.map(p => p.categoryName))].sort();
+
+    for (const name of names) {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        categorySelect.appendChild(option);
+    }
+}
+
+function getVisibleProducts() {
+    const category = categorySelect.value;
+    const query = searchInput.value.trim().toLowerCase();
+    const sort = sortSelect.value;
+
+    const result = allProducts.filter(p =>
+        (category === "" || p.categoryName === category) &&
+        p.name.toLowerCase().includes(query)
+    );
+
+    if (sort) {
+        const [field, direction] = sort.split("-");
+        result.sort((a, b) =>
+            direction === "asc" ? a[field] - b[field] : b[field] - a[field]
+        );
+    }
+
+    return result;
+}
+
+function update() {
+    const visible = getVisibleProducts();
+    renderTable(visible);
+    renderSummary(visible);
+}
+
+categorySelect.addEventListener("change", update);
+searchInput.addEventListener("input", update);
+sortSelect.addEventListener("change", update);
 
 async function main() {
     try {
         const rawProducts = await loadResponse();
         const products = rawProducts.map(raw => new Product(raw));
-        Table(products);
-        renderSummary(products);
-
-        console.log("Усього товарів:", products.length);
-        console.log("Перший товар:", products[0]);
-        console.log("Вартість залишку першого:", products[0].stockValue);
-        console.log("Перший вимагає дозамовлення:", products[0].needsReorder());
-
-        const toReorder = products.filter(p => p.needsReorder());
-        console.log("Потрібно дозамовити:", toReorder.length);
+        allProducts = products;
+        fillCategories(allProducts);
+        update();
     }
     catch (err) {
         console.error("Error in main:", err);

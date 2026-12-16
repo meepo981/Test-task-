@@ -10,29 +10,40 @@
 <body>
     <h1>Монітор складських залишків</h1>
 
-      <div class="summary">
+    <div class="summary">
         <div>Товарів: <strong id="total-count">0</strong></div>
         <div>Потребують дозамовлення: <strong id="reorder-count">0</strong></div>
         <div>Вартість залишків: <strong id="stock-value">0.00</strong></div>
     </div>
+    <div class="controls">
+        <select id="category-filter">
+            <option value="">Усі категорії</option>
+        </select>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Назва</th>
-        <th>Категорія</th>
-        <th>Постачальник</th>
-        <th>Ціна</th>
-        <th>Залишок</th>
-        <th>Статус</th>
-      </tr>
-    </thead>
-    <tbody id="products-body"></tbody>
-  </table>
+        <input type="search" id="search" placeholder="Пошук за назвою">
 
-<script src="script.js"></script>
+        <select id="sort">
+            <option value="">Без сортування</option>
+            <option value="price-asc">Ціна: від меншої</option>
+            <option value="price-desc">Ціна: від більшої</option>
+            <option value="stock-asc">Залишок: від меншого</option>
+            <option value="stock-desc">Залишок: від більшого</option>
+        </select>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Назва</th>
+                    <th>Категорія</th>
+                    <th>Постачальник</th>
+                    <th>Ціна</th>
+                    <th>Залишок</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody id="products-body"></tbody>
+        </table>
+    </div>
+    <script src="script.js"></script>
 </body>
-
-<footer>
-
-</footer>
