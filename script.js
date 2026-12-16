@@ -36,8 +36,6 @@ async function loadResponse() {
     }
     return products;
 }
-loadResponse();
-
 
 
 
@@ -71,10 +69,42 @@ class Product {
         }
     }
 
-    const product = new Product(rawItem);
-    product.stockValue
-    product.needsReorder()
-        
+      
+function Table(products) {
+    const tbody = document.getElementById("products-body");
+    tbody.innerHTML = "";
+
+
+    for(const product of products)
+    {   
+        const row = document.createElement("tr");
+    
+      if (product.needsReorder()) 
+        {
+            row.classList.add("reorder");
+        }
+
+        const cells = [
+            product.name,
+            product.categoryName,
+            product.supplierName,
+            product.price.toFixed(2),
+            product.stock,
+            product.needsReorder() ? "Потребує дозамовлення" : "В нормі"
+        ];
+
+        for (const value of cells) 
+        {
+            const td = document.createElement("td");
+            td.textContent = value;
+            row.appendChild(td);
+        }
+
+        tbody.appendChild(row);  
+    }
+}
+
+
 
 
 async function main() {
@@ -82,13 +112,23 @@ async function main() {
     {
         const rawProducts = await loadResponse();
         const products = rawProducts.map(raw => new Product(raw));
-
-
-
-    }
-    catch
-    {
+        Table(products);
         
+        console.log("Усього товарів:", products.length);
+        console.log("Перший товар:", products[0]);
+        console.log("Вартість залишку першого:", products[0].stockValue);
+        console.log("Перший вимагає дозамовлення:", products[0].needsReorder());
+
+        const toReorder = products.filter(p => p.needsReorder());
+        console.log("Потрібно дозамовити:", toReorder.length);
+    }
+    catch(err)
+    {
+        console.error("Error in main:", err);
     }
     
 }
+
+main();
+
+
