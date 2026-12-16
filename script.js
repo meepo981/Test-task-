@@ -80,12 +80,14 @@ function renderTable(products) {
             product.needsReorder() ? "Потребує дозамовлення" : "В нормі"
         ];
 
-        for (const value of cells) {
+        const labels = ["Назва", "Категорія", "Постачальник", "Ціна", "Залишок", "Статус"];
+
+        for (const [i, value] of cells.entries()) {
             const td = document.createElement("td");
             td.textContent = value;
+            td.dataset.label = labels[i];
             row.appendChild(td);
         }
-
         tbody.appendChild(row);
     }
 }
