@@ -1,9 +1,24 @@
-body
-{
+body {
     background-color: rgb(173, 173, 172);
+
 }
 
+h1 {
+  text-align: center;
+}
+
+table {
+    margin: auto;
+}
 
 .reorder {
     background-color: #bb5959;
+}
+
+.summary {
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
 }
