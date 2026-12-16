@@ -125,6 +125,11 @@ tr.reorder td:last-child {
     display: none;
 }
 
+.status.no-results
+{
+    background: #e0eaff;
+    color: #1d3a8a;
+}
 .status.loading {
     background: #e0eaff;
     color: #1d3a8a;

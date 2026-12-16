@@ -141,6 +141,15 @@ function update() {
     const visible = getVisibleProducts();
     renderTable(visible);
     renderSummary(visible);
+
+    if(visible.length === 0)
+    {
+        showEmpty("Нічого не знайдено");
+    } 
+    else 
+    {
+        clearStatus();
+    }
 }
 
 categorySelect.addEventListener("change", update);
@@ -150,6 +159,12 @@ sortSelect.addEventListener("change", update);
 
 
 const statusBox = document.getElementById("status");
+
+function showEmpty(message)
+{
+    statusBox.className = "status no-results";
+    statusBox.textContent = message;
+}
 
 function showLoading() {
     statusBox.className = "status loading";
@@ -165,6 +180,7 @@ function clearStatus() {
     statusBox.className = "status";
     statusBox.textContent = "";
 }
+
 
 
 async function main() {
