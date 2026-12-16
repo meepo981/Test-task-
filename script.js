@@ -147,18 +147,41 @@ categorySelect.addEventListener("change", update);
 searchInput.addEventListener("input", update);
 sortSelect.addEventListener("change", update);
 
+
+
+const statusBox = document.getElementById("status");
+
+function showLoading() {
+    statusBox.className = "status loading";
+    statusBox.textContent = "Завантаження даних…";
+}
+
+function showError(message) {
+    statusBox.className = "status error";
+    statusBox.textContent = message;
+}
+
+function clearStatus() {
+    statusBox.className = "status";
+    statusBox.textContent = "";
+}
+
+
 async function main() {
+    showLoading();
+
     try {
         const rawProducts = await loadResponse();
-        const products = rawProducts.map(raw => new Product(raw));
-        allProducts = products;
+        allProducts = rawProducts.map(raw => new Product(raw));
+
         fillCategories(allProducts);
+        clearStatus();
         update();
     }
     catch (err) {
         console.error("Error in main:", err);
+        showError("Не вдалося завантажити дані. Перевірте з'єднання з інтернетом і спробуйте оновити сторінку.");
     }
-
 }
 
 main();
